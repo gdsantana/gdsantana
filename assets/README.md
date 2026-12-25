@@ -1,9 +1,15 @@
 # Identidade visual
 
-O perfil usa o cenário Tokyo Rain do portfólio em https://gdsantana.dev.
+O perfil segue o portfólio em https://gdsantana.dev. Os SVGs são gerados por `scripts/build-assets.ts` a partir do código do próprio portfólio (cenas, letreiro, cores e desenhos ASCII):
 
-- `tokyo-rain.png`: cópia de `portifolio/public/images/share/tokyo-rain.png`, gerada pelo script `portifolio/scripts/share-images.ts` com a cena de ascii.rest 0.4.0. Para atualizar o banner, regenere no portfólio e copie o PNG para cá.
-- Paleta de `portifolio/src/styles/global.css`: fundo `#0c0d12`, superfície `#171924`, texto `#f1f3f9`, texto secundário `#8d93a8`, destaque `#ff4b93`, ciano `#00f0ff` e azul `#38bdf8`.
-- A cena usa ascii.rest; sua licença está em `ascii-rest-LICENSE.txt`.
+```sh
+node scripts/build-assets.ts
+```
 
-O banner fica versionado para não depender de um gerador externo. Badges e gráficos continuam sendo imagens de serviços externos; sua disponibilidade depende desses serviços. O conteúdo principal permanece em Markdown.
+Requer Node.js 22.18+ e o repositório `portifolio` ao lado deste, com as dependências instaladas. Para outro caminho, defina `PORTFOLIO_DIR`.
+
+- `header.svg`: a tela de início, com o letreiro e os quatro cenários. O tema muda a cada 5 segundos, com a faixa ASCII na diagonal; com movimento reduzido, fica parado em Tokyo Rain.
+- `skills/`, `links/`, `projects/` e `companies/`: tags, botões e painéis nas cores de Tokyo Rain, o tema padrão.
+- As cenas usam ascii.rest; sua licença está em `ascii-rest-LICENSE.txt`.
+
+O texto do `README.md` do perfil é mantido à mão, com base em `portifolio/src/locales/pt-BR`. Só o cartão de atividade vem de um serviço externo (streak-stats).
